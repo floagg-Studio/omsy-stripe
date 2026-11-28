@@ -35,7 +35,7 @@ namespace Stripe;
  * @property int $created Time at which the object was created. Measured in seconds since the Unix epoch.
  * @property (object{object: StripeObject, previous_attributes?: StripeObject}&StripeObject) $data
  * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
- * @property int $pending_webhooks Number of webhooks that haven't been successfully delivered (for example, to return a 20x response) to the URLs you specify.
+ * @property int $pending_webhooks Number of webhooks that haven't been successfully delivered (for example, to return a 20x response). This count can include deliveries to endpoints that belong to Connect platforms or apps with access to your account. These endpoints don't appear when you list your account's webhook endpoints or event destinations. To see the delivery status for each endpoint, view the event in <a href="https://docs.stripe.com/workbench/overview#events">Workbench</a>.
  * @property null|(object{id: null|string, idempotency_key: null|string}&StripeObject) $request Information on the API request that triggers the event.
  * @property string $type Description of the event (for example, <code>invoice.created</code> or <code>charge.refunded</code>).
  */
@@ -52,6 +52,9 @@ class Event extends ApiResource
     const APPLICATION_FEE_CREATED = 'application_fee.created';
     const APPLICATION_FEE_REFUNDED = 'application_fee.refunded';
     const APPLICATION_FEE_REFUND_UPDATED = 'application_fee.refund.updated';
+    const APPS_INSTALL_CREATED = 'apps.install.created';
+    const APPS_INSTALL_DELETED = 'apps.install.deleted';
+    const APPS_INSTALL_UPDATED = 'apps.install.updated';
     const BALANCE_AVAILABLE = 'balance.available';
     const BALANCE_SETTINGS_UPDATED = 'balance_settings.updated';
     const BILLING_ALERT_TRIGGERED = 'billing.alert.triggered';
@@ -125,11 +128,16 @@ class Event extends ApiResource
     const FINANCIAL_CONNECTIONS_ACCOUNT_CREATED = 'financial_connections.account.created';
     const FINANCIAL_CONNECTIONS_ACCOUNT_DEACTIVATED = 'financial_connections.account.deactivated';
     const FINANCIAL_CONNECTIONS_ACCOUNT_DISCONNECTED = 'financial_connections.account.disconnected';
+    const FINANCIAL_CONNECTIONS_ACCOUNT_EXPECTED_DEACTIVATION_DATE_UPDATED = 'financial_connections.account.expected_deactivation_date_updated';
     const FINANCIAL_CONNECTIONS_ACCOUNT_REACTIVATED = 'financial_connections.account.reactivated';
     const FINANCIAL_CONNECTIONS_ACCOUNT_REFRESHED_BALANCE = 'financial_connections.account.refreshed_balance';
     const FINANCIAL_CONNECTIONS_ACCOUNT_REFRESHED_OWNERSHIP = 'financial_connections.account.refreshed_ownership';
     const FINANCIAL_CONNECTIONS_ACCOUNT_REFRESHED_TRANSACTIONS = 'financial_connections.account.refreshed_transactions';
+    const FINANCIAL_CONNECTIONS_ACCOUNT_SUPPORTED_PAYMENT_METHOD_TYPES_UPDATED = 'financial_connections.account.supported_payment_method_types_updated';
     const FINANCIAL_CONNECTIONS_ACCOUNT_UPCOMING_ACCOUNT_NUMBER_EXPIRY = 'financial_connections.account.upcoming_account_number_expiry';
+    const FINANCIAL_CONNECTIONS_ACCOUNT_UPCOMING_DEACTIVATION = 'financial_connections.account.upcoming_deactivation';
+    const FINANCIAL_CONNECTIONS_AUTHORIZATION_EXPECTED_DEACTIVATION_DATE_UPDATED = 'financial_connections.authorization.expected_deactivation_date_updated';
+    const FINANCIAL_CONNECTIONS_AUTHORIZATION_UPCOMING_DEACTIVATION = 'financial_connections.authorization.upcoming_deactivation';
     const IDENTITY_VERIFICATION_SESSION_CANCELED = 'identity.verification_session.canceled';
     const IDENTITY_VERIFICATION_SESSION_CREATED = 'identity.verification_session.created';
     const IDENTITY_VERIFICATION_SESSION_PROCESSING = 'identity.verification_session.processing';
@@ -265,6 +273,13 @@ class Event extends ApiResource
     const TEST_HELPERS_TEST_CLOCK_DELETED = 'test_helpers.test_clock.deleted';
     const TEST_HELPERS_TEST_CLOCK_INTERNAL_FAILURE = 'test_helpers.test_clock.internal_failure';
     const TEST_HELPERS_TEST_CLOCK_READY = 'test_helpers.test_clock.ready';
+    const THREE_D_SECURE_AUTHENTICATION_CANCELED = 'three_d_secure.authentication.canceled';
+    const THREE_D_SECURE_AUTHENTICATION_CHALLENGE_STARTED = 'three_d_secure.authentication.challenge_started';
+    const THREE_D_SECURE_AUTHENTICATION_ERRORED = 'three_d_secure.authentication.errored';
+    const THREE_D_SECURE_AUTHENTICATION_FAILED = 'three_d_secure.authentication.failed';
+    const THREE_D_SECURE_AUTHENTICATION_REQUIRES_CHALLENGE = 'three_d_secure.authentication.requires_challenge';
+    const THREE_D_SECURE_AUTHENTICATION_REQUIRES_SUBMISSION = 'three_d_secure.authentication.requires_submission';
+    const THREE_D_SECURE_AUTHENTICATION_SUCCEEDED = 'three_d_secure.authentication.succeeded';
     const TOPUP_CANCELED = 'topup.canceled';
     const TOPUP_CREATED = 'topup.created';
     const TOPUP_FAILED = 'topup.failed';
@@ -313,6 +328,9 @@ class Event extends ApiResource
     const TYPE_APPLICATION_FEE_CREATED = 'application_fee.created';
     const TYPE_APPLICATION_FEE_REFUNDED = 'application_fee.refunded';
     const TYPE_APPLICATION_FEE_REFUND_UPDATED = 'application_fee.refund.updated';
+    const TYPE_APPS_INSTALL_CREATED = 'apps.install.created';
+    const TYPE_APPS_INSTALL_DELETED = 'apps.install.deleted';
+    const TYPE_APPS_INSTALL_UPDATED = 'apps.install.updated';
     const TYPE_BALANCE_AVAILABLE = 'balance.available';
     const TYPE_BALANCE_SETTINGS_UPDATED = 'balance_settings.updated';
     const TYPE_BILLING_ALERT_TRIGGERED = 'billing.alert.triggered';
@@ -386,11 +404,16 @@ class Event extends ApiResource
     const TYPE_FINANCIAL_CONNECTIONS_ACCOUNT_CREATED = 'financial_connections.account.created';
     const TYPE_FINANCIAL_CONNECTIONS_ACCOUNT_DEACTIVATED = 'financial_connections.account.deactivated';
     const TYPE_FINANCIAL_CONNECTIONS_ACCOUNT_DISCONNECTED = 'financial_connections.account.disconnected';
+    const TYPE_FINANCIAL_CONNECTIONS_ACCOUNT_EXPECTED_DEACTIVATION_DATE_UPDATED = 'financial_connections.account.expected_deactivation_date_updated';
     const TYPE_FINANCIAL_CONNECTIONS_ACCOUNT_REACTIVATED = 'financial_connections.account.reactivated';
     const TYPE_FINANCIAL_CONNECTIONS_ACCOUNT_REFRESHED_BALANCE = 'financial_connections.account.refreshed_balance';
     const TYPE_FINANCIAL_CONNECTIONS_ACCOUNT_REFRESHED_OWNERSHIP = 'financial_connections.account.refreshed_ownership';
     const TYPE_FINANCIAL_CONNECTIONS_ACCOUNT_REFRESHED_TRANSACTIONS = 'financial_connections.account.refreshed_transactions';
+    const TYPE_FINANCIAL_CONNECTIONS_ACCOUNT_SUPPORTED_PAYMENT_METHOD_TYPES_UPDATED = 'financial_connections.account.supported_payment_method_types_updated';
     const TYPE_FINANCIAL_CONNECTIONS_ACCOUNT_UPCOMING_ACCOUNT_NUMBER_EXPIRY = 'financial_connections.account.upcoming_account_number_expiry';
+    const TYPE_FINANCIAL_CONNECTIONS_ACCOUNT_UPCOMING_DEACTIVATION = 'financial_connections.account.upcoming_deactivation';
+    const TYPE_FINANCIAL_CONNECTIONS_AUTHORIZATION_EXPECTED_DEACTIVATION_DATE_UPDATED = 'financial_connections.authorization.expected_deactivation_date_updated';
+    const TYPE_FINANCIAL_CONNECTIONS_AUTHORIZATION_UPCOMING_DEACTIVATION = 'financial_connections.authorization.upcoming_deactivation';
     const TYPE_IDENTITY_VERIFICATION_SESSION_CANCELED = 'identity.verification_session.canceled';
     const TYPE_IDENTITY_VERIFICATION_SESSION_CREATED = 'identity.verification_session.created';
     const TYPE_IDENTITY_VERIFICATION_SESSION_PROCESSING = 'identity.verification_session.processing';
@@ -526,6 +549,13 @@ class Event extends ApiResource
     const TYPE_TEST_HELPERS_TEST_CLOCK_DELETED = 'test_helpers.test_clock.deleted';
     const TYPE_TEST_HELPERS_TEST_CLOCK_INTERNAL_FAILURE = 'test_helpers.test_clock.internal_failure';
     const TYPE_TEST_HELPERS_TEST_CLOCK_READY = 'test_helpers.test_clock.ready';
+    const TYPE_THREE_D_SECURE_AUTHENTICATION_CANCELED = 'three_d_secure.authentication.canceled';
+    const TYPE_THREE_D_SECURE_AUTHENTICATION_CHALLENGE_STARTED = 'three_d_secure.authentication.challenge_started';
+    const TYPE_THREE_D_SECURE_AUTHENTICATION_ERRORED = 'three_d_secure.authentication.errored';
+    const TYPE_THREE_D_SECURE_AUTHENTICATION_FAILED = 'three_d_secure.authentication.failed';
+    const TYPE_THREE_D_SECURE_AUTHENTICATION_REQUIRES_CHALLENGE = 'three_d_secure.authentication.requires_challenge';
+    const TYPE_THREE_D_SECURE_AUTHENTICATION_REQUIRES_SUBMISSION = 'three_d_secure.authentication.requires_submission';
+    const TYPE_THREE_D_SECURE_AUTHENTICATION_SUCCEEDED = 'three_d_secure.authentication.succeeded';
     const TYPE_TOPUP_CANCELED = 'topup.canceled';
     const TYPE_TOPUP_CREATED = 'topup.created';
     const TYPE_TOPUP_FAILED = 'topup.failed';
@@ -570,9 +600,13 @@ class Event extends ApiResource
      * Stripe API version at its creation time, specified in <a
      * href="https://docs.stripe.com/api/events/object">event object</a>
      * <code>api_version</code> attribute (not according to your current Stripe API
-     * version or <code>Stripe-Version</code> header).
+     * version or <code>Stripe-Version</code> header). The list includes only events
+     * for the account that makes the request. A platform’s list doesn’t include events
+     * from its connected accounts. To list a connected account’s events, make the
+     * request <a href="https://docs.stripe.com/connect/authentication">as the
+     * connected account</a> using the <code>Stripe-Account</code> header.
      *
-     * @param null|array{created?: array|int, delivery_success?: bool, ending_before?: string, expand?: string[], limit?: int, starting_after?: string, type?: string, types?: string[]} $params
+     * @param null|array{created?: array{gt?: int, gte?: int, lt?: int, lte?: int}|int, delivery_success?: bool, ending_before?: string, expand?: string[], limit?: int, starting_after?: string, type?: string, types?: string[]} $params
      * @param null|array|string $opts
      *
      * @return Collection<Event> of ApiResources

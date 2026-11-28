@@ -6,6 +6,6 @@ namespace Stripe\Util;
 
 class ApiVersion
 {
-    const CURRENT = '2026-03-25.dahlia';
-    const CURRENT_MAJOR = 'dahlia';
+    const CURRENT = '2026-11-18.endive';
+    const CURRENT_MAJOR = 'endive';
 }
